@@ -28,7 +28,7 @@ type WelcomeTextProps = {
 export default function WelcomeTextComponent({
   title = "Welcome to Your Brand Name",
   description = "Replace this with a short introduction: where you are located, what you offer, and what makes the place worth visiting. Two to four sentences is enough to match the reference.",
-  image = "/images/home/welcome-text.png",
+  image = "/images/home/welcome/welcome-text.png",
   imageAlt = "Welcome",
   shape = "arch",
 }: WelcomeTextProps) {

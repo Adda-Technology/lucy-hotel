@@ -185,7 +185,7 @@ export default function HomeVideoComponent({
               aria-label="Volume"
               className="hidden w-32 shrink-0 sm:flex md:w-36"
             />
-            <span className="min-w-[6.5rem] whitespace-nowrap text-xs tabular-nums">
+            <span className="min-w-26 whitespace-nowrap text-xs tabular-nums">
               {formatTime(current)} / {formatTime(duration)}
             </span>
           </div>

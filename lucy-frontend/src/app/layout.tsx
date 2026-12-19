@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         montserrat.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <NavbarComponent />
         <div className="flex-1">{children}</div>
         <FooterComponent />

@@ -181,8 +181,29 @@ export default function RoomAndSuitesComponent() {
         {/* Viewport stays aligned with the Wrapper on the left and bleeds right.
             Slides are absolutely positioned by their offset from the active one,
             so the active slide always sits at the left edge. */}
+        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-6 md:hidden">
+          {slides.map((slide) => (
+            <Link
+              key={slide.name}
+              href={slide.href}
+              className="relative aspect-16/10 w-[82vw] shrink-0 snap-start overflow-hidden"
+            >
+              <Image
+                src={slide.image}
+                alt={slide.name}
+                fill
+                sizes="82vw"
+                className="object-cover"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-xs font-semibold uppercase tracking-widest text-white">
+                {slide.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+
         <div
-          className="relative mt-8 w-[calc((100%+100vw)/2)] overflow-hidden [--gap:1.5rem] [--slide-w:calc(100vw-6rem)] md:[--gap:3rem] md:[--slide-w:calc((min(100vw,80rem)-3rem)*0.79)]"
+          className="relative mt-8 hidden w-[calc((100%+100vw)/2)] overflow-hidden [--gap:1.5rem] [--slide-w:calc(100vw-6rem)] md:block md:[--gap:3rem] md:[--slide-w:calc((min(100vw,80rem)-3rem)*0.79)]"
           style={{ height: "calc(var(--slide-w) * 10 / 16)" }}
         >
           {virtual.map((k) => {

@@ -165,7 +165,7 @@ export default function LookAroundComponent() {
         open={lightbox !== null}
         onOpenChange={(open) => !open && setLightbox(null)}
       >
-        <DialogContent className="left-1/2 top-1/2 flex h-[90vh] w-[90vw] max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 overflow-y-auto overflow-x-hidden rounded-none border-0 bg-background p-6 sm:max-w-none md:p-12">
+        <DialogContent className="inset-x-0 top-auto bottom-0 left-auto flex h-[90dvh] w-full max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-t-2xl border-0 bg-background p-4 sm:max-w-none sm:p-6 md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:h-[90vh] md:w-[90vw] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-none md:p-12">
           {active && lightbox !== null && (
             <>
               {/* Decorative shape, top right */}

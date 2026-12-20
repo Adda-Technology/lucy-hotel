@@ -163,13 +163,12 @@ export default function NavbarComponent() {
           {/* Right: book */}
           <Dialog open={bookOpen} onOpenChange={setBookOpen}>
             <DialogTrigger
-              disabled
-              className="cursor-not-allowed bg-white px-6 py-2 text-xs font-semibold uppercase tracking-widest text-[#1f1750]"
+              className="cursor-pointer bg-white px-6 py-2 text-xs font-semibold uppercase tracking-widest text-[#1f1750]"
             >
               Book
             </DialogTrigger>
 
-            <DialogContent className="max-h-[92vh] gap-0 overflow-y-auto rounded-none bg-white p-6 sm:max-w-7xl md:p-11">
+            <DialogContent className="inset-x-0 top-auto bottom-0 left-auto max-h-[90dvh] w-full translate-x-0 translate-y-0 gap-0 overflow-y-auto rounded-t-2xl bg-white p-4 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-full sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-none sm:max-w-7xl sm:p-6 md:p-11">
               <DialogHeader className="text-left">
                 <DialogTitle className="font-heading text-xl font-semibold tracking-wide text-primary">
                   Select Dates and Guests
@@ -211,7 +210,7 @@ export default function NavbarComponent() {
                         sideOffset={4}
                         className="z-[70]"
                       >
-                        <Popover.Popup className="border border-gray-300 bg-white shadow-lg">
+                        <Popover.Popup className="max-h-[min(80dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-auto border border-gray-300 bg-white shadow-lg">
                           <Calendar
                             mode="single"
                             selected={
@@ -266,7 +265,7 @@ export default function NavbarComponent() {
                         sideOffset={4}
                         className="z-[70]"
                       >
-                        <Popover.Popup className="border border-gray-300 bg-white shadow-lg">
+                        <Popover.Popup className="max-h-[min(80dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-auto border border-gray-300 bg-white shadow-lg">
                           <Calendar
                             mode="single"
                             selected={

@@ -96,7 +96,7 @@ export default function HomeVideoComponent({
   return (
     <div
       ref={containerRef}
-      className={`group relative aspect-video w-full overflow-hidden bg-black ${className}`}
+      className={`group relative mt-14 aspect-video w-full overflow-hidden bg-black sm:mt-0 ${className}`}
     >
       <video
         ref={videoRef}
@@ -127,7 +127,7 @@ export default function HomeVideoComponent({
           setMuted(e.currentTarget.muted);
           setVolume(e.currentTarget.volume);
         }}
-        className="h-full w-full cursor-pointer object-cover"
+        className="h-full w-full cursor-pointer object-contain sm:object-cover"
       />
 
       {/* Big center play button */}

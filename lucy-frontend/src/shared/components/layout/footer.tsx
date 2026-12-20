@@ -5,18 +5,19 @@ import Wrapper from "./wrapper";
 const HOTEL = {
   name: "Lucy Hotel Dessie",
   address: "Main Street, Dessie, Ethiopia",
-  phone: "+251 33 111 0000",
+  phone: "096 161 4444",
 };
 
 const SOCIALS = [
   { label: "Instagram", href: "https://instagram.com", Icon: LayoutIcons.Instagram },
   { label: "Facebook", href: "https://facebook.com", Icon: LayoutIcons.Facebook },
+  { label: "TikTok", href: "https://www.tiktok.com", Icon: LayoutIcons.TikTok },
 ];
 
 const LINKS = [
-  { label: "Hotel Policies", href: "/hotel-policies", external: false },
-  { label: "FAQs", href: "/faqs", external: false },
-  { label: "Careers", href: "https://example.com/careers", external: true },
+  { label: "Hotel Policies", href: "/hotel-policies" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Careers", href: "/careers" },
 ];
 
 const COPYRIGHT_YEAR = 2026;
@@ -26,7 +27,7 @@ export default function FooterComponent() {
     <footer className="bg-[#0d0d0d] pb-10 pt-14 text-[#f5f2ea] md:pt-16">
       <Wrapper>
         <div className="grid gap-10 md:grid-cols-[auto_1fr_auto] md:gap-16">
-          <div className="text-brand-primary">
+          <div className="text-brand-primary [&_.logo-letter]:fill-white">
             <LayoutIcons.Logo size={160} />
           </div>
 
@@ -65,24 +66,12 @@ export default function FooterComponent() {
             <ul className="mt-5 space-y-2 text-sm text-[#f5f2ea]/80">
               {LINKS.map((link) => (
                 <li key={link.label}>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 transition hover:text-brand-primary-light"
-                    >
-                      {link.label}
-                      <LayoutIcons.ExternalLink className="size-4" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className="transition hover:text-brand-primary-light"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
+                  <Link
+                    href={link.href}
+                    className="transition hover:text-brand-primary-light"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

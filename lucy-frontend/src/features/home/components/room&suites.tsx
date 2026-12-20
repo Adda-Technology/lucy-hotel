@@ -92,21 +92,35 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "rooms", label: "Rooms" },
 ];
 
+// slides rendered before / after the active one (before is clipped at the left edge)
+const BEFORE = 1;
+const AFTER = 3;
+
 export default function RoomAndSuitesComponent() {
   const [tab, setTab] = useState<TabKey>("suites");
-  const [index, setIndex] = useState(0);
+  // unbounded position; the real slide index is mod(pos)
+  const [pos, setPos] = useState(0);
 
   const slides = SLIDES[tab];
   const total = slides.length;
+  const mod = (n: number) => ((n % total) + total) % total;
+
+  const index = mod(pos);
   const active = slides[index];
 
   const changeTab = (key: TabKey) => {
     setTab(key);
-    setIndex(0);
+    setPos(0);
   };
 
-  const prev = () => setIndex((i) => Math.max(i - 1, 0));
-  const next = () => setIndex((i) => Math.min(i + 1, total - 1));
+  // Wrap around: last -> first on next, first -> last on prev
+  const prev = () => setPos((p) => p - 1);
+  const next = () => setPos((p) => p + 1);
+
+  const virtual = Array.from(
+    { length: BEFORE + AFTER + 1 },
+    (_, i) => pos - BEFORE + i,
+  );
 
   return (
     <section className="relative overflow-x-clip bg-background py-16 md:py-20">
@@ -125,12 +139,13 @@ export default function RoomAndSuitesComponent() {
           </div>
 
           <Link
-            href="/rooms"
+            href="/rooms&suites"
             className={buttonVariants({
               variant: "outline",
               className:
                 "h-10 shrink-0 self-start rounded-none border border-foreground bg-transparent px-5 text-xs font-semibold uppercase tracking-widest hover:bg-foreground hover:text-background",
             })}
+            style={{ border: "1px solid currentColor" }}
           >
             All Rooms &amp; Suites
           </Link>
@@ -162,20 +177,27 @@ export default function RoomAndSuitesComponent() {
             );
           })}
         </div>
-        {/* Viewport stays aligned with the Wrapper on the left and bleeds right. */}
-        <div className="mt-8 w-[calc((100%+100vw)/2)] overflow-hidden [--gap:1.5rem] [--slide-w:calc(100vw-6rem)] md:[--gap:3rem] md:[--slide-w:calc((min(100vw,80rem)-3rem)*0.79)]">
-          <div
-            className="flex transition-transform duration-500 ease-out"
-            style={{
-              gap: "var(--gap)",
-              transform: `translateX(calc(${index} * -1 * (var(--slide-w) + var(--gap))))`,
-            }}
-          >
-            {slides.map((slide, i) => (
+
+        {/* Viewport stays aligned with the Wrapper on the left and bleeds right.
+            Slides are absolutely positioned by their offset from the active one,
+            so the active slide always sits at the left edge. */}
+        <div
+          className="relative mt-8 w-[calc((100%+100vw)/2)] overflow-hidden [--gap:1.5rem] [--slide-w:calc(100vw-6rem)] md:[--gap:3rem] md:[--slide-w:calc((min(100vw,80rem)-3rem)*0.79)]"
+          style={{ height: "calc(var(--slide-w) * 10 / 16)" }}
+        >
+          {virtual.map((k) => {
+            const slide = slides[mod(k)];
+            const offset = k - pos;
+            const isActive = offset === 0;
+
+            return (
               <div
-                key={slide.name}
-                className="relative aspect-16/10 shrink-0"
-                style={{ width: "var(--slide-w)" }}
+                key={`${tab}-${k}`}
+                className="absolute left-0 top-0 aspect-16/10 transition-transform duration-500 ease-out"
+                style={{
+                  width: "var(--slide-w)",
+                  transform: `translateX(calc(${offset} * (var(--slide-w) + var(--gap))))`,
+                }}
               >
                 <Image
                   src={slide.image}
@@ -183,17 +205,17 @@ export default function RoomAndSuitesComponent() {
                   fill
                   sizes="(min-width: 768px) 61rem, calc(100vw - 6rem)"
                   className="object-cover"
-                  priority={i === 0}
+                  priority={offset >= 0 && offset <= 1}
                 />
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 bg-white transition-opacity duration-500 ${
-                    i === index ? "opacity-0" : "opacity-35"
+                    isActive ? "opacity-0" : "opacity-35"
                   }`}
                 />
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </Wrapper>
 
@@ -212,7 +234,6 @@ export default function RoomAndSuitesComponent() {
             variant="ghost"
             size="icon"
             onClick={prev}
-            disabled={index === 0}
             aria-label="Previous"
             className="hover:bg-transparent hover:text-brand-primary-dark"
           >
@@ -225,7 +246,6 @@ export default function RoomAndSuitesComponent() {
             variant="ghost"
             size="icon"
             onClick={next}
-            disabled={index === total - 1}
             aria-label="Next"
             className="hover:bg-transparent hover:text-brand-primary-dark"
           >

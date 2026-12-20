@@ -55,8 +55,9 @@ export default function SpecialOfferComponent() {
   const [index, setIndex] = useState(0);
   const total = OFFERS.length;
 
-  const prev = () => setIndex((i) => Math.max(i - 1, 0));
-  const next = () => setIndex((i) => Math.min(i + 1, total - 1));
+  // Wrap around: first -> last on prev, last -> first on next
+  const prev = () => setIndex((i) => (i - 1 + total) % total);
+  const next = () => setIndex((i) => (i + 1) % total);
 
   return (
     <section className="relative overflow-x-clip bg-muted py-14 md:py-16">
@@ -87,6 +88,7 @@ export default function SpecialOfferComponent() {
             className:
               "h-9 shrink-0 border border-foreground bg-transparent px-4 text-xs font-semibold uppercase tracking-widest hover:bg-foreground hover:text-background",
           })}
+          style={{ border: "1px solid currentColor" }}
         >
           View All Offers
         </Link>
@@ -146,6 +148,7 @@ export default function SpecialOfferComponent() {
                     className:
                       "h-9 w-fit border border-foreground bg-transparent px-4 text-xs font-semibold uppercase tracking-widest hover:bg-foreground hover:text-background",
                   })}
+                  style={{ border: "1px solid currentColor" }}
                 >
                   Read More
                 </Link>
@@ -175,7 +178,6 @@ export default function SpecialOfferComponent() {
           variant="ghost"
           size="icon"
           onClick={prev}
-          disabled={index === 0}
           aria-label="Previous offer"
           className="hover:bg-transparent hover:text-brand-primary-dark"
         >
@@ -188,7 +190,6 @@ export default function SpecialOfferComponent() {
           variant="ghost"
           size="icon"
           onClick={next}
-          disabled={index === total - 1}
           aria-label="Next offer"
           className="hover:bg-transparent hover:text-brand-primary-dark"
         >

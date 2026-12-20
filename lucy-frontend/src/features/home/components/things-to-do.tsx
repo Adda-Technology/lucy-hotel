@@ -4,31 +4,31 @@ import Wrapper from "@/src/shared/components/layout/wrapper";
 import { buttonVariants } from "@/src/shared/components/shadcn/button";
 import { HomeIcons } from "./icons"; 
 
-type Place = { name: string; distance: string; href: string; image: string };
+type Place = { name: string; detail: string; href: string; image: string };
 
 const PLACES: Place[] = [
   {
-    name: "National Museum",
-    distance: "0.03 Miles away",
-    href: "/things-to-do/national-museum",
+    name: "Dessie Museum",
+    detail: "Discover Wollo history and culture",
+    href: "/things-to-do/dessie-museum",
     image: "/images/home/things-to-do/img1.png",
   },
   {
-    name: "Friendship Park",
-    distance: "1.06 Miles away",
-    href: "/things-to-do/friendship-park",
+    name: "Mount Tossa",
+    detail: "Mountain walks and views over Dessie",
+    href: "/things-to-do/mount-tossa",
     image: "/images/home/things-to-do/img2.png",
   },
   {
-    name: "Holy Trinity Church",
-    distance: "2.2 Miles away",
-    href: "/things-to-do/holy-trinity-church",
+    name: "Dessie City Market",
+    detail: "Explore local produce, spices, and crafts",
+    href: "/things-to-do/dessie-city-market",
     image: "/images/home/things-to-do/img3.png",
   },
   {
-    name: "Unity Park",
-    distance: "0.85 Miles away",
-    href: "/things-to-do/unity-park",
+    name: "Lake Hayq",
+    detail: "A scenic day trip from Dessie",
+    href: "/things-to-do/lake-hayq",
     image: "/images/home/things-to-do/img4.png",
   },
 ];
@@ -54,9 +54,9 @@ export default function ThingsToDoComponent() {
             Things to do
           </h2>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            The local tourist sites are located a short distance from us.
-            Replace this with a short description of the museums, parks and
-            landmarks nearby, and why guests should visit them.
+            Discover Dessie’s local history, mountain scenery, and lively
+            markets, or take a day trip to the nearby landscapes around Lake
+            Hayq.
           </p>
           <Link
             href="/things-to-do"
@@ -85,7 +85,7 @@ export default function ThingsToDoComponent() {
                   {place.name}
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  {place.distance}
+                  {place.detail}
                 </p>
                 <Link
                   href={place.href}

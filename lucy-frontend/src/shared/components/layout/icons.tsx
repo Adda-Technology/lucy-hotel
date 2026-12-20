@@ -73,6 +73,7 @@ export const LayoutIcons = {
           fontSize="52"
           fontWeight="500"
           fill="currentColor"
+          className="logo-letter"
         >
           L
         </text>
@@ -148,6 +149,18 @@ export const LayoutIcons = {
       {...props}
     >
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  ),
+  TikTok: ({ size = 40, ...props }: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      {...props}
+    >
+      <path d="M19.6 7.1a6.7 6.7 0 0 1-4.1-1.4v9.2a6 6 0 1 1-5.2-5.9v3.2a2.9 2.9 0 1 0 2.1 2.8V2.5h3.1a6.7 6.7 0 0 0 4.1 4.1v.5Z" />
     </svg>
   ),
   ExternalLink: ({ size = 40, ...props }: IconProps) => (

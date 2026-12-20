@@ -41,7 +41,7 @@ export default function UpcomingEvent() {
       </svg>
 
       {/* Header */}
-      <Wrapper className="flex items-start justify-between gap-6">
+      <Wrapper className="flex flex-col items-start gap-6 sm:flex-row sm:justify-between">
         <h2 className="font-heading text-3xl font-light uppercase tracking-[0.2em] md:text-5xl">
           Upcoming Hotel Events
         </h2>

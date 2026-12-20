@@ -91,7 +91,7 @@ export default function HomeVideoComponent({
   };
 
   const controlBtn =
-    "text-white hover:bg-white/10 hover:text-brand-primary-light";
+    "size-8 text-white hover:bg-white/10 hover:text-brand-primary-light sm:size-10";
 
   return (
     <div
@@ -185,7 +185,7 @@ export default function HomeVideoComponent({
               aria-label="Volume"
               className="hidden w-32 shrink-0 sm:flex md:w-36"
             />
-            <span className="min-w-26 whitespace-nowrap text-xs tabular-nums">
+            <span className="min-w-0 whitespace-nowrap text-[10px] tabular-nums sm:min-w-26 sm:text-xs">
               {formatTime(current)} / {formatTime(duration)}
             </span>
           </div>
@@ -197,7 +197,7 @@ export default function HomeVideoComponent({
               size="icon"
               onClick={() => skip(-SKIP_SECONDS)}
               aria-label={`Back ${SKIP_SECONDS} seconds`}
-              className={controlBtn}
+              className={`${controlBtn} hidden sm:inline-flex`}
             >
               <HomeIcons.Rewind className="size-4.5 cursor-pointer" />
             </Button>
@@ -219,7 +219,7 @@ export default function HomeVideoComponent({
               size="icon"
               onClick={() => skip(SKIP_SECONDS)}
               aria-label={`Forward ${SKIP_SECONDS} seconds`}
-              className={controlBtn}
+              className={`${controlBtn} hidden sm:inline-flex`}
             >
               <HomeIcons.FastForward className="size-4.5 cursor-pointer" />
             </Button>

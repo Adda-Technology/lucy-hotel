@@ -1,3 +1,1 @@
-export default function FAQPage() {
-  return <div>FAQPage</div>;
-}
+export { default } from "../faqs/page";

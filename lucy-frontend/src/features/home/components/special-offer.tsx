@@ -77,7 +77,7 @@ export default function SpecialOfferComponent() {
       </svg>
 
       {/* Header */}
-      <Wrapper className="flex items-start justify-between gap-6">
+      <Wrapper className="flex flex-col items-start gap-6 sm:flex-row sm:justify-between">
         <h2 className="font-heading text-4xl font-light uppercase tracking-[0.15em] text-foreground md:text-5xl">
           Special Offers
         </h2>

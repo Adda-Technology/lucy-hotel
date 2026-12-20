@@ -42,7 +42,7 @@ export default function DiningComponent() {
   return (
     <section className="overflow-x-clip bg-secondary py-14 md:py-16">
       {/* Header */}
-      <Wrapper className="flex items-start justify-between gap-6">
+      <Wrapper className="flex flex-col items-start gap-6 sm:flex-row sm:justify-between">
         <h2 className="font-heading text-4xl font-light uppercase tracking-[0.2em] text-foreground md:text-5xl">
           Dining
         </h2>

@@ -24,17 +24,17 @@ import { Popover } from "@base-ui/react/popover";
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
-  { label: "ROOMS & SUITES", href: "/room-suites" },
+  { label: "ROOMS & SUITES", href: "/rooms&suites" },
   { label: "DINING", href: "/dining" },
-  { label: "MEETINGS & EVENTS", href: "/meetings-events" },
-  { label: "WEDDINGS & CELEBRATIONS", href: "/weddings-celebrations" },
+  { label: "MEETINGS & EVENTS", href: "/meetings&events" },
+  { label: "WEDDINGS & CELEBRATIONS", href: "/weddings&celebrations" },
   { label: "HOTEL INFORMATION", href: "/hotel-information" },
-  { label: "PARKING & TRANSPORTATION", href: "/parking-transportation" },
+  { label: "PARKING & TRANSPORTATION", href: "/parking&transportation" },
   { label: "HOTEL POLICIES", href: "/hotel-policies" },
   { label: "GALLERY", href: "/gallery" },
   { label: "REVIEWS", href: "/reviews" },
   { label: "FAQs", href: "/faqs" },
-  { label: "SPA & WELLNESS", href: "/spa-wellness" },
+  { label: "SPA & WELLNESS", href: "/spa&wellness" },
   { label: "ABOUT LUCY HOTEL", href: "/about" },
 ];
 
@@ -109,15 +109,6 @@ export default function NavbarComponent() {
     if (value && value > checkIn) setCheckOut(value);
   };
 
-  const bookHref = `/rooms?${new URLSearchParams({
-    checkIn,
-    checkOut,
-    guests,
-    ...(rate && { rate }),
-    ...(accessible && { accessible: "1" }),
-    ...(usePoints && { points: "1" }),
-  }).toString()}`;
-
   // Lock page scroll while the menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -172,8 +163,8 @@ export default function NavbarComponent() {
           {/* Right: book */}
           <Dialog open={bookOpen} onOpenChange={setBookOpen}>
             <DialogTrigger
-              onClick={() => setOpen(false)}
-              className="cursor-pointer bg-white px-6 py-2 text-xs font-semibold uppercase tracking-widest text-[#1f1750] transition hover:bg-gray-200"
+              disabled
+              className="cursor-not-allowed bg-white px-6 py-2 text-xs font-semibold uppercase tracking-widest text-[#1f1750]"
             >
               Book
             </DialogTrigger>
@@ -392,13 +383,13 @@ export default function NavbarComponent() {
                   <span aria-hidden className={`${labelClass} hidden md:block`}>
                     &nbsp;
                   </span>
-                  <Link
-                    href={bookHref}
-                    onClick={() => setBookOpen(false)}
-                    className="flex h-10 w-full items-center justify-center bg-primary px-4 text-sm font-medium uppercase tracking-widest text-white transition hover:bg-primary/90"
+                  <button
+                    type="button"
+                    disabled
+                    className="flex h-10 w-full cursor-not-allowed items-center justify-center bg-primary px-4 text-sm font-medium uppercase tracking-widest text-white"
                   >
                     Book Now
-                  </Link>
+                  </button>
                 </div>
               </div>
             </DialogContent>
@@ -413,7 +404,7 @@ export default function NavbarComponent() {
         }`}
         aria-hidden={!open}
       >
-        <nav className="flex h-full flex-col justify-between">
+        <nav className="flex h-full flex-col justify-between overflow-y-auto">
           <ul className="space-y-6 px-6 py-10 sm:px-22">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
